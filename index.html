@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Neon Runner 3D</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="canvas-mount" aria-label="3D Game Viewport"></div>
+
+      <!-- Live Gameplay HUD -->
+      <header id="hud" class="hud hidden" aria-live="polite">
+        <div class="hud-group hud-left">
+          <div class="hud-stat">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score" class="hud-value neon-cyan">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">ORBS</span>
+            <span id="hud-orbs" class="hud-value neon-magenta">0</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <div class="hud-stat">
+            <span class="hud-label">DISTANCE</span>
+            <span id="hud-distance" class="hud-value">0m</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">SPEED</span>
+            <span id="hud-speed" class="hud-value neon-amber">20</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-right">
+          <div class="hud-stat">
+            <span class="hud-label">BEST</span>
+            <span id="hud-best" class="hud-value">0</span>
+          </div>
+          <button id="btn-mute" class="icon-btn" type="button" title="Toggle Audio (M)" aria-label="Toggle Audio">
+            🔊
+          </button>
+          <button id="btn-pause" class="icon-btn" type="button" title="Pause Game (P)" aria-label="Pause Game">
+            ⏸
+          </button>
+        </div>
+      </header>
+
+      <!-- Title Overlay -->
+      <section id="overlay-title" class="overlay" role="dialog" aria-modal="true" aria-labelledby="title-heading">
+        <div class="panel">
+          <div class="badge">SYNTHWAVE ARCADE</div>
+          <h1 id="title-heading" class="game-title">NEON RUNNER <span class="neon-cyan">3D</span></h1>
+          <p class="subtitle">Dodge cyber-barriers, leap laser hurdles, slide under gantries, and collect neon orbs.</p>
+
+          <div class="best-banner">
+            PERSONAL BEST: <strong id="title-best" class="neon-amber">0</strong>
+          </div>
+
+          <button id="btn-start" class="cta-btn" type="button">PLAY NOW</button>
+
+          <div class="controls-grid">
+            <div class="control-item"><kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd><span>Switch Lanes</span></div>
+            <div class="control-item"><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>Space</kbd><span>Jump</span></div>
+            <div class="control-item"><kbd>S</kbd> / <kbd>↓</kbd><span>Slide / Fast-Fall</span></div>
+            <div class="control-item"><kbd>P</kbd> / <kbd>Esc</kbd> &amp; <kbd>M</kbd><span>Pause &amp; Mute</span></div>
+          </div>
+          <p class="touch-hint">Touchscreen: Swipe Left / Right / Up / Down</p>
+        </div>
+      </section>
+
+      <!-- Paused Overlay -->
+      <section id="overlay-paused" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="paused-heading">
+        <div class="panel panel-compact">
+          <h2 id="paused-heading" class="overlay-title neon-cyan">PAUSED</h2>
+          <p class="subtitle">Take a breather — the grid awaits.</p>
+          <div class="btn-row">
+            <button id="btn-resume" class="cta-btn" type="button">RESUME</button>
+            <button id="btn-pause-restart" class="secondary-btn" type="button">RESTART</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="overlay-gameover" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-heading">
+        <div class="panel panel-compact">
+          <div id="gameover-new-best" class="badge badge-gold hidden">★ NEW PERSONAL BEST! ★</div>
+          <h2 id="gameover-heading" class="overlay-title neon-crimson">CRASHED</h2>
+
+          <div class="summary-grid">
+            <div class="summary-card">
+              <span class="hud-label">FINAL SCORE</span>
+              <strong id="final-score" class="summary-value neon-cyan">0</strong>
+            </div>
+            <div class="summary-card">
+              <span class="hud-label">BEST SCORE</span>
+              <strong id="final-best" class="summary-value neon-amber">0</strong>
+            </div>
+            <div class="summary-card">
+              <span class="hud-label">ORBS</span>
+              <strong id="final-orbs" class="summary-value neon-magenta">0</strong>
+            </div>
+            <div class="summary-card">
+              <span class="hud-label">DISTANCE</span>
+              <strong id="final-distance" class="summary-value">0m</strong>
+            </div>
+          </div>
+
+          <button id="btn-restart" class="cta-btn" type="button">PLAY AGAIN</button>
+          <p class="touch-hint">Press <kbd>Space</kbd> or <kbd>Enter</kbd> to restart instantly</p>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
